@@ -122,7 +122,7 @@ nav a{display:block;padding-block:10px;text-decoration:none;font-size:.95rem}
 .offer h3{font-size:clamp(2.6rem,7vw,5rem);font-weight:700;line-height:1.3;color:var(--accent)}
 .offer p{font-size:1.15rem}
 
-/* structure: org chart, then the membership ladder */
+/* structure: org chart, then the membership path */
 .org{padding-block:112px;background:var(--alt)}
 /* a tree drawn in CSS: dashed line ties the side boxes to leadership, solid lines branch down to the committees */
 .top{position:relative;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:40px}
@@ -143,18 +143,15 @@ nav a{display:block;padding-block:10px;text-decoration:none;font-size:.95rem}
 .teams dl>div{margin-top:16px}
 .teams dt{font-weight:700}
 .teams dd{margin:0;font-size:.95rem}
-.ladder{padding-block:112px}
-.ladder h3{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:500}
-.ladder ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;gap:12px;margin-block:40px 24px}
-.ladder li{padding:20px}
-.ladder b{display:block;font-size:clamp(1.3rem,2.4vw,1.9rem)}
-/* fixed fills so the steps read the same in both modes: empty, dark, blue, cyan */
-.ladder li:nth-child(1){min-height:150px;border:1px solid currentColor}
-.ladder li:nth-child(2){min-height:210px;background:#022360;color:var(--white)}
-.ladder li:nth-child(3){min-height:270px;background:var(--blue);color:var(--white)}
-.ladder li:nth-child(4){min-height:330px;background:var(--cyan);color:var(--navy)}
+/* one level line through four equal roles: no heights, sizes or fills that would rank people */
+.path{padding-block:112px}
+.path h3{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:500}
+.path ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);margin-block:40px 48px}
+.path .l{padding-inline-end:.25em;font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.5;color:var(--accent)}
+.path li:last-child .l::after{content:none}
+.path li p{padding-inline-end:24px}
 .more{margin-top:56px}
-.more a,.ladder a{text-underline-offset:.35em}
+.more a,.path a{text-underline-offset:.35em}
 
 /* faq */
 .faq{padding-block:80px;background:var(--alt)}
@@ -199,7 +196,7 @@ footer img{height:26px;width:auto}
   .mark img{width:160px}
   .offer{padding-block:72px}
   .offer li{grid-template-columns:1fr;gap:4px}
-  .org,.ladder{padding-block:72px}
+  .org,.path{padding-block:72px}
   /* the tree becomes a list: leadership, its committees on a spine, then the outside circle.
      .top dissolves so its boxes can be reordered around .teams; markup order stays for screen readers */
   .org .wrap{display:flex;flex-direction:column;gap:16px}
@@ -215,12 +212,7 @@ footer img{height:26px;width:auto}
   .teams>div::before{top:-16px;bottom:0;height:auto;width:2px}
   .teams>div:last-child::before{bottom:auto;height:58px}
   .teams>div::after{top:40px;width:20px;height:2px}
-  /* steps stack and widen instead of rising */
-  .ladder ol{grid-template-columns:1fr}
-  .ladder li{min-height:0!important}
-  .ladder li:nth-child(1){width:61%}
-  .ladder li:nth-child(2){width:74%}
-  .ladder li:nth-child(3){width:87%}
+  .path ol{grid-template-columns:1fr;gap:24px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -307,7 +299,7 @@ footer img{height:26px;width:auto}
             <dl>
               <div><dt>إدارة المجتمع</dt><dd>تيليجرام ونقاش المجتمع، والترحيب بالأعضاء.</dd></div>
               <div><dt>الإعلام</dt><dd>حساباتنا على X ولينكدإن، والتصميم، وتغطية الورش.</dd></div>
-              <div><dt>العلاقات العامة</dt><dd>الشركات والجامعات والجهات، والرعاة.</dd></div>
+              <div><dt>العلاقات العامة</dt><dd>الشراكات، والجامعات والجهات، والرعاة.</dd></div>
             </dl>
           </div>
         </div>
@@ -315,16 +307,16 @@ footer img{height:26px;width:auto}
       </div>
     </div>
 
-    <div class="ladder">
+    <div class="path">
       <div class="wrap">
-        <h3>سلّم العضوية</h3>
+        <h3>طريقك في المجتمع</h3>
         <ol>
-          <li><b>عضو</b>ينضم للقناة أو المجموعة</li>
-          <li><b>مساهم</b>أول PR مدموج، أو ورشة، أو محتوى</li>
-          <li><b>مشرف</b>يتولى مشروعاً أو لجنة، ويراجع ويدعم</li>
-          <li><b>قيادة</b>فريق القيادة</li>
+          <li><b class="l">عضو</b><p>ينضم للقناة أو المجموعة.</p></li>
+          <li><b class="l">مساهم</b><p>أول PR مدموج، أو ورشة، أو محتوى.</p></li>
+          <li><b class="l">مشرف</b><p>يتولى مشروعاً أو لجنة، ويراجع ويدمج.</p></li>
+          <li><b class="l">قيادة</b><p>ينضم إلى فريق القيادة.</p></li>
         </ol>
-        <p>كل درجة تُكتسب بالمساهمة. <a href="#join">تبي تاخذ مكان؟ انضم لنا</a></p>
+        <p>كل خطوة تبدأ بمساهمة. <a href="#join">تبي تاخذ مكان؟ انضم لنا</a></p>
       </div>
     </div>
   </section>
